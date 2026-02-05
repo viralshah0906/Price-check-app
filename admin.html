@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin – Price Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="loading">Loading…</div>
+
+<header>
+  <b>Admin Panel</b>
+  <button id="adminBtn" onclick="openLogin()">Login</button>
+</header>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Admin password">
+    <button onclick="login()">Login</button>
+    <button class="secondary" onclick="closeLogin()">Cancel</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" style="display:none" class="admin-box">
+
+    <h3>⚠ Reported Price Issues</h3>
+    <div id="adminProducts"></div>
+
+    <hr>
+
+    <h3>Add Product</h3>
+    <input id="newSku" placeholder="SKU">
+    <input id="newName" placeholder="Product name">
+    <input id="newPrice" type="number" placeholder="Price">
+    <button onclick="addProduct()">Add Product</button>
+
+  </div>
+
+
+  <div class="container">
+    <input id="search" placeholder="Search product…" onkeyup="loadProducts()">
+    <div id="products"></div>
+  </div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

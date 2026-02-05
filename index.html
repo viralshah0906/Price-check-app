@@ -1,155 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Grocery Price Tracker</title>
+  <title>Grocery Price Checker</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <style>
-    body { font-family: Arial; padding: 10px; }
-    .product { border: 1px solid #ccc; margin: 10px 0; padding: 10px; }
-    .wrong { background: #ffe0e0; }
-    button { margin: 4px 4px 4px 0; }
-    input { margin: 4px 0; padding: 4px; width: 100%; }
-    .admin { background: #eef; padding: 10px; margin-top: 10px; }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<h2>Grocery Price Checker</h2>
+<div id="loading">Loading…</div>
 
-<!-- ADMIN LOGIN -->
-<div id="loginBox">
-  <h3>Admin Login</h3>
-  <input type="password" id="adminPass" placeholder="Enter admin password">
-  <button onclick="login()">Login</button>
+<header>
+  <b>Price Checker</b>
+  <button onclick="goAdmin()">Admin Login</button>
+</header>
+
+<div class="container">
+  <input id="search" placeholder="Search product…" onkeyup="loadProducts()">
+  <div id="products"></div>
 </div>
 
-<!-- ADMIN DASHBOARD -->
-<div id="adminPanel" style="display:none" class="admin">
-  <h3>⚠️ Reported Price Issues</h3>
-  <div id="adminProducts"></div>
-  <button onclick="logout()">Logout Admin</button>
-</div>
-
-<hr>
-
-<!-- STAFF VIEW -->
-<h3>Staff View</h3>
-<input type="text" id="search" placeholder="Search product..." onkeyup="loadProducts()">
-<div id="products"></div>
-  
-<input type="text" id="search" placeholder="Search product..." onkeyup="loadProducts()">
-
-<div id="products"></div>
-
-<script>
-const API = "https://script.google.com/macros/s/AKfycbyad3382ZnyVWKkzuCgMK9Gr3lrJF40AiGFOg7SLNS_2ndE-L-ULiXfocbMdRNtTg/exec";
-
-/* ---------- AUTH ---------- */
-function login() {
-  const pass = document.getElementById("adminPass").value;
-  fetch(API + "?action=adminLogin&password=" + pass)
-    .then(res => res.json())
-    .then(r => {
-      if (r.success) {
-        localStorage.setItem("adminPass", pass);
-        initAdmin();
-      } else {
-        alert("Wrong password");
-      }
-    });
-}
-
-function logout() {
-  localStorage.removeItem("adminPass");
-  location.reload();
-}
-
-/* ---------- STAFF ---------- */
-function loadProducts() {
-  fetch(API + "?action=getProducts")
-    .then(res => res.json())
-    .then(data => {
-      const q = document.getElementById("search").value.toLowerCase();
-      const container = document.getElementById("products");
-      container.innerHTML = "";
-
-      data
-        .filter(p => p["Product Name"].toLowerCase().includes(q))
-        .forEach(p => {
-          const div = document.createElement("div");
-          div.className = "product " + (p["Price Issue Flag"] === "Yes" ? "wrong" : "");
-          div.innerHTML = `
-            <b>${p["Product Name"]}</b><br>
-            Price: ₹${p["Current Price"]}<br>
-            Last Verified: ${p["Last Verified"] || "Never"}<br><br>
-            <button onclick="correct('${p["SKU"]}')">Price Correct</button>
-            <button onclick="wrong('${p["SKU"]}')">Price Wrong</button>
-          `;
-          container.appendChild(div);
-        });
-    });
-}
-
-function correct(sku) {
-  fetch(API + "?action=priceCorrect&sku=" + sku).then(loadProducts);
-}
-
-function wrong(sku) {
-  fetch(API + "?action=priceWrong&sku=" + sku).then(loadProducts);
-}
-
-/* ---------- ADMIN ---------- */
-function initAdmin() {
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("adminPanel").style.display = "block";
-  loadAdminProducts();
-}
-
-function loadAdminProducts() {
-  fetch(API + "?action=getProducts")
-    .then(res => res.json())
-    .then(data => {
-      const box = document.getElementById("adminProducts");
-      box.innerHTML = "";
-
-      data
-        .filter(p => p["Price Issue Flag"] === "Yes")
-        .forEach(p => {
-          const div = document.createElement("div");
-          div.className = "product wrong";
-          div.innerHTML = `
-            <b>${p["Product Name"]}</b><br>
-            Current Price: ₹${p["Current Price"]}<br>
-            <input type="number" id="price-${p["SKU"]}" value="${p["Current Price"]}">
-            <button onclick="updatePrice('${p["SKU"]}')">Update & Verify</button>
-          `;
-          box.appendChild(div);
-        });
-
-      if (box.innerHTML === "") {
-        box.innerHTML = "<i>No reported issues 🎉</i>";
-      }
-    });
-}
-
-function updatePrice(sku) {
-  const price = document.getElementById("price-" + sku).value;
-  const pass = localStorage.getItem("adminPass");
-
-  fetch(API + `?action=updatePrice&sku=${sku}&price=${price}&password=${pass}`)
-    .then(() => {
-      loadAdminProducts();
-      loadProducts();
-    });
-}
-
-/* ---------- INIT ---------- */
-if (localStorage.getItem("adminPass")) {
-  initAdmin();
-}
-loadProducts();
-</script>
+<script src="js/config.js"></script>
+<script src="js/staff.js"></script>
 
 </body>
 </html>

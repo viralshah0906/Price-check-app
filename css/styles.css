@@ -1,0 +1,159 @@
+/* ---------- BASE ---------- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  background: #222;
+  color: white;
+}
+
+button.secondary {
+  background: #888;
+}
+
+input {
+  padding: 8px;
+  width: 100%;
+  margin: 6px 0;
+  box-sizing: border-box;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  background: #222;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- LAYOUT ---------- */
+.container {
+  padding: 12px;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.card.wrong {
+  background: #ffe3e3;
+}
+
+/* ---------- ADMIN ---------- */
+.admin-box {
+  background: #eef;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* ---------- LOADING ---------- */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* ---------- MODAL ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: white;
+  padding: 20px;
+  width: 90%;
+  max-width: 320px;
+  border-radius: 8px;
+}
+
+/* ---------- PRODUCT ---------- */
+.product {
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.product.wrong {
+  border-left: 5px solid #ff4d4d;
+  background: #fff6f6;
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-name {
+  font-weight: 600;
+  font-size: 16px;
+  max-width: 70%;
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 16px;
+  color: #2e7d32;
+}
+
+.product-meta {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.product-actions {
+  display: none;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.card.open .product-actions {
+  display: flex;
+}
+
+.product-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.product-header {
+  cursor: pointer;
+}
+
+.product-header:active {
+  opacity: 0.7;
+}
